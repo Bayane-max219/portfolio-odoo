@@ -14,45 +14,25 @@ const stack = [
   { label: "JavaScript (OWL)", level: 70 },
 ];
 
-const missions = [
+const parcours = [
   {
-    client: "Agroline SARL",
-    sector: "Distribution agroalimentaire · Lyon",
-    period: "Jan. 2026 — Mar. 2026",
+    titre: "Développement Odoo 17 — Modules custom",
+    structure: "Projet personnel · Open Source",
+    period: "2025 — 2026",
     bullets: [
-      "Module Stock sur-mesure : gestion multi-entrepôts + traçabilité par lot (FIFO/FEFO).",
-      "Rapports QWeb PDF personnalisés — bons de livraison, étiquettes EAN13.",
-      "Intégration API transporteur Chronopost en XML-RPC, 400+ expéditions/jour automatisées.",
+      "4 modules Odoo 17 complets publiés sur GitHub : subscription manager, e-commerce sync, approval workflow, advanced HR.",
+      "Implémentation de patterns ORM avancés : @api.depends, @api.constrains, @api.model_create_multi, AbstractModel.",
+      "Intégrations REST API (WooCommerce, Shopify) avec webhooks HMAC-SHA256 et queue asynchrone.",
     ],
   },
   {
-    client: "Maison Verlaine",
-    sector: "Négoce de vin · Bordeaux",
-    period: "Oct. 2025 — Déc. 2025",
+    titre: "Formation autodidacte Odoo & Python",
+    structure: "Autoformation · Documentation officielle Odoo",
+    period: "2024 — 2025",
     bullets: [
-      "Extension du module Ventes : devis multi-devises (EUR/USD/GBP) via ECB API.",
-      "Workflow d'approbation à 3 niveaux via base.automation et server actions.",
-      "Migration de 12 000 produits depuis un ERP legacy vers Odoo 17.",
-    ],
-  },
-  {
-    client: "Nordstack RH",
-    sector: "Cabinet RH · Paris",
-    period: "Juil. 2025 — Sep. 2025",
-    bullets: [
-      "Module RH custom : congés, notes de frais, entretiens annuels.",
-      "Intégration Odoo ↔ Slack via webhooks et modèle mail.thread.",
-      "Déploiement staging + production sur Odoo.sh avec migrations automatiques.",
-    ],
-  },
-  {
-    client: "BTP Clément & Fils",
-    sector: "Bâtiment · Marseille",
-    period: "Avr. 2025 — Juin 2025",
-    bullets: [
-      "Module Comptabilité : plan comptable PCG + déclaration TVA automatisée (CA3).",
-      "Rapports financiers QWeb (bilan, compte de résultat) + export Excel.",
-      "Optimisation PostgreSQL : index composites + vues matérialisées (temps de requête ÷6).",
+      "Maîtrise du framework Odoo : ORM, vues XML, QWeb, sécurité (ir.model.access, record rules).",
+      "Étude approfondie du code source Odoo 17 — modules account, purchase, hr, mail.",
+      "Déploiement local via Docker Compose + PostgreSQL pour tests et développement.",
     ],
   },
 ];
@@ -118,8 +98,8 @@ export default function Page() {
             B·M·S
           </span>
           <div className="hidden md:flex items-center gap-10">
-            {["Stack", "Missions", "Contact"].map((s) => (
-              <a key={s} href={`#${s.toLowerCase()}`} className="nav-link">
+            {["Stack", "Parcours", "Projets", "Contact"].map((s) => (
+              <a key={s} href={s === "Parcours" ? "#missions" : `#${s.toLowerCase()}`} className="nav-link">
                 {s}
               </a>
             ))}
@@ -136,10 +116,10 @@ export default function Page() {
         </div>
         {menuOpen && (
           <div className="md:hidden bg-cream border-t border-plum/10 px-6 py-4 flex flex-col gap-4">
-            {["Stack", "Missions", "Contact"].map((s) => (
+            {["Stack", "Parcours", "Projets", "Contact"].map((s) => (
               <a
                 key={s}
-                href={`#${s.toLowerCase()}`}
+                href={s === "Parcours" ? "#missions" : `#${s.toLowerCase()}`}
                 className="nav-link"
                 onClick={() => setMenuOpen(false)}
               >
@@ -248,24 +228,24 @@ export default function Page() {
 
       <div className="section-divider" />
 
-      {/* MISSIONS */}
+      {/* PARCOURS */}
       <section id="missions" className="py-20 px-6 max-w-5xl mx-auto">
         <p className="font-sans text-xs tracking-[0.3em] uppercase text-plum mb-2">
-          Expérience
+          Parcours
         </p>
         <h2 className="font-serif text-3xl md:text-4xl font-bold text-charcoal mb-12">
-          Missions freelance
+          Expérience & Formation
         </h2>
         <div className="grid md:grid-cols-2 gap-6">
-          {missions.map((m) => (
-            <div key={m.client} className="project-card">
+          {parcours.map((m) => (
+            <div key={m.titre} className="project-card">
               <p className="font-sans text-xs tracking-widest uppercase text-plum/60 mb-1">
                 {m.period}
               </p>
               <h3 className="font-serif text-xl font-semibold text-charcoal mb-1">
-                {m.client}
+                {m.titre}
               </h3>
-              <p className="font-sans text-xs text-plum mb-4">{m.sector}</p>
+              <p className="font-sans text-xs text-plum mb-4">{m.structure}</p>
               <ul className="space-y-2">
                 {m.bullets.map((b, i) => (
                   <li key={i} className="flex gap-3 text-sm font-body text-charcoal/70 leading-relaxed">
@@ -275,6 +255,74 @@ export default function Page() {
                 ))}
               </ul>
             </div>
+          ))}
+        </div>
+      </section>
+
+      <div className="section-divider" />
+
+      {/* PROJETS OPEN SOURCE */}
+      <section id="projets" className="py-20 px-6 max-w-5xl mx-auto">
+        <p className="font-sans text-xs tracking-[0.3em] uppercase text-plum mb-2">
+          Open Source
+        </p>
+        <h2 className="font-serif text-3xl md:text-4xl font-bold text-charcoal mb-4">
+          Modules Odoo — GitHub
+        </h2>
+        <p className="font-body text-charcoal/60 mb-10 max-w-2xl">
+          4 modules Odoo 17 complets — Python, ORM, QWeb, API, webhooks. Code vérifiable sur GitHub.
+        </p>
+        <div className="grid md:grid-cols-2 gap-6">
+          {[
+            {
+              name: "odoo-subscription-manager",
+              desc: "Gestion abonnements récurrents — facturation automatique, portail client QWeb, crons quotidiens, mail.thread.",
+              tags: ["Python", "ORM", "QWeb PDF", "ir.cron", "CustomerPortal"],
+              href: "https://github.com/Bayane-max219/odoo-subscription-manager",
+            },
+            {
+              name: "odoo-ecommerce-sync",
+              desc: "Connecteur bidirectionnel WooCommerce/Shopify — webhooks HMAC-SHA256, queue async avec backoff exponentiel.",
+              tags: ["Python", "REST API", "Webhooks", "AbstractModel", "PostgreSQL"],
+              href: "https://github.com/Bayane-max219/odoo-ecommerce-sync",
+            },
+            {
+              name: "odoo-approval-workflow",
+              desc: "Moteur d'approbation multi-niveaux — override button_confirm(), machine d'états 5 étapes, escalade automatique.",
+              tags: ["Python", "ORM", "button_confirm", "ir.cron", "Activities"],
+              href: "https://github.com/Bayane-max219/odoo-approval-workflow",
+            },
+            {
+              name: "odoo-advanced-hr",
+              desc: "Matrice compétences, cycles d'évaluation performance, plans de formation — KPIs calculés en temps réel.",
+              tags: ["Python", "ORM", "@api.depends", "TransientModel", "mail.thread"],
+              href: "https://github.com/Bayane-max219/odoo-advanced-hr",
+            },
+          ].map((p) => (
+            <a
+              key={p.name}
+              href={p.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="project-card group hover:border-plum/40 transition-colors duration-200"
+            >
+              <div className="flex items-start justify-between mb-3">
+                <h3 className="font-serif text-lg font-semibold text-charcoal group-hover:text-plum transition-colors duration-200">
+                  {p.name}
+                </h3>
+                <span className="font-sans text-xs text-plum/50 mt-1">→</span>
+              </div>
+              <p className="font-body text-sm text-charcoal/60 leading-relaxed mb-4">
+                {p.desc}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {p.tags.map((t) => (
+                  <span key={t} className="px-2 py-0.5 bg-plum/5 border border-plum/20 text-xs font-sans text-plum">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </a>
           ))}
         </div>
       </section>
